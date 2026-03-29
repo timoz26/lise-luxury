@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #6a0f1a;
+  --accent-soft: #8b1e2d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0c0c0e;
+  color: rgba(255,255,255,0.92);
+}
+
+::selection {
+  background: #171513;
+  color: #f6f1eb;
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-[-0.04em];
+  }
+
+  p {
+    @apply text-[15px] leading-7 md:text-base md:leading-8;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply relative overflow-x-clip;
+  }
+
+  .container-editorial {
+    @apply mx-auto w-[min(calc(100%-1.5rem),1600px)] md:w-[min(calc(100%-3rem),1600px)];
+  }
+
+  .section-space {
+    @apply py-20 md:py-28 xl:py-36;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center rounded-full border border-black/10 px-4 py-2 text-[10px] uppercase tracking-[0.24em] text-white/40 md:text-[11px];
+  }
+
+  .luxury-card {
+    @apply rounded-[2rem] border backdrop-blur-md;
+    background: rgba(20, 20, 22, 0.55);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .luxury-copy {
+    @apply max-w-xl text-white/60;
+  }
+
+  .divider-curve {
+    clip-path: ellipse(80% 100% at 50% 0%);
+  }
+
+  .image-mask-soft {
+    clip-path: polygon(0 4%, 100% 0, 100% 95%, 7% 100%);
+  }
+
+  .image-mask-alt {
+    clip-path: polygon(6% 0, 100% 6%, 96% 100%, 0 92%);
+  }
+
+  .grid-asymmetric {
+    @apply grid gap-6 lg:grid-cols-12 lg:gap-8 xl:gap-10;
+  }
+
+  .transition-luxury {
+    @apply transition-all duration-700 ease-luxury;
+  }
+}
